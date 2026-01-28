@@ -23,12 +23,13 @@ export default function Home() {
   const activeConversationId = conversations?.[0]?.id;
 
   const { messages: streamMessages, sendMessage, isStreaming } = useChatStream(activeConversationId || 0);
-  const { data: historyMessages } = useConversationMessages(activeConversationId || 0);
+  const { data: conversationData } = useConversationMessages(activeConversationId || 0);
 
   // Merge history and stream. If streaming, use streamMessages which includes optimistic updates
+  const historyMessages = conversationData?.messages || [];
   const displayMessages = streamMessages.length > 0 
     ? streamMessages 
-    : (historyMessages?.map((m: any) => ({ role: m.role, content: m.content })) || []);
+    : historyMessages.map((m: any) => ({ role: m.role, content: m.content }));
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
